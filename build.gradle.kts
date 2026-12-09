@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "dev.freya02"
-version = "4.3.0_DEV"
+version = "4.4.0_DEV"
 
 val jvmVersion = 25
 java {
