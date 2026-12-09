@@ -1,14 +1,15 @@
 [versions]
-kotlin = "2.3.0"
+kotlin = "2.5.0"
+jackson = "3.1.9"
 
 [plugins]
 kotlin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 
 [libraries]
-jackson-databind = "tools.jackson.core:jackson-databind:3.1.0"
-jackson-module-kotlin = "tools.jackson.module:jackson-module-kotlin:3.1.0"
+jackson-databind = { module = "tools.jackson.core:jackson-databind", version.ref = "jackson" }
+jackson-module-kotlin = { module = "tools.jackson.module:jackson-module-kotlin", version.ref = "jackson" }
 
-jda = { module = "net.dv8tion:JDA", version = "6.3.1" }
+jda = { module = "net.dv8tion:JDA", version = "6.7.0" }
 jspecify = { module = "org.jspecify:jspecify", version = "1.0.0" }
 
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version = "6.0.3" }
