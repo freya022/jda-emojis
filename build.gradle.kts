@@ -18,13 +18,15 @@ java {
     }
 }
 
-val downloadEmojiJson by tasks.registering(Download::class) {
+val downloadEmojiJson = tasks.register<Download>("downloadEmojiJson") {
+    description = "Downloads the emoji JSON"
     src("https://raw.githubusercontent.com/Paillat-dev/discord-emojis/refs/heads/master/build/emojis.json")
     dest(layout.buildDirectory)
     onlyIfModified(true)
 }
 
 val generateEmojisTask = tasks.register<GenerateEmojisTask>("generateEmojis") {
+    description = "Generates emoji classes from the JSON"
     inputJson = downloadEmojiJson.map { it.outputFiles.single() }
 }
 
@@ -90,8 +92,8 @@ tasks.named<Test>("test") {
     useJUnitPlatform()
 }
 
-val mavenCentralUsername: String? by project
-val mavenCentralPassword: String? by project
+val mavenCentralUsername: String? = project.findProperty("mavenCentralUsername") as String?
+val mavenCentralPassword: String? = project.findProperty("mavenCentralPassword") as String?
 /**
  * 1. Generate a key pair with `gpg --gen-key`, it will ask for a key name and an email address
  * 2. Start editing the key with `gpg --edit-key <key name>`, you should see a `gpg>` prompt
@@ -105,8 +107,8 @@ val mavenCentralPassword: String? by project
  * 8. Set `mavenGpgKeyId` with the subkey id
  * 9. Set `mavenGpgSecretKey` with the secret key using `gpg --export-secret-key --armor <public key>`
  */
-val mavenGpgKeyId: String? by project
-val mavenGpgSecretKey: String? by project
+val mavenGpgKeyId: String? = project.findProperty("mavenGpgKeyId") as String?
+val mavenGpgSecretKey: String? = project.findProperty("mavenGpgSecretKey") as String?
 
 val canSign = mavenGpgKeyId != null && mavenGpgSecretKey != null
 val canPublish = mavenCentralUsername != null && mavenCentralPassword != null && canSign
